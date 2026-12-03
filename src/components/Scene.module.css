@@ -1,0 +1,337 @@
+.sceneLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+  background-color: var(--bg-void);
+}
+
+.s1DefaultVisible {
+  visibility: visible;
+  opacity: 1;
+}
+
+.sunsetBg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, #2a0a3a 0%, #6b1d45 42%, #ff7a1a 100%);
+  opacity: 0.72;
+  z-index: 0;
+}
+
+.canvasWrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  will-change: transform;
+  z-index: 1;
+}
+
+.posterImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.constellationCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 60% 45%, rgba(4, 8, 6, 0.08) 0%, rgba(4, 8, 6, 0.72) 100%),
+    linear-gradient(180deg, rgba(4, 8, 6, 0.45) 0%, rgba(4, 8, 6, 0.12) 48%, rgba(4, 8, 6, 0.8) 100%);
+}
+
+.wipeEdgeLine {
+  position: absolute;
+  left: -10%;
+  width: 140%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(124, 255, 58, 0.25) 0%,
+    rgba(124, 255, 58, 0.95) 55%,
+    rgba(255, 154, 31, 0.55) 100%
+  );
+  transform-origin: left center;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.contentWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.textGroup {
+  position: absolute;
+  max-width: min(760px, 84vw);
+  will-change: transform, opacity;
+}
+
+.posCenter {
+  top: 50%;
+  left: 50%;
+  width: 88vw;
+  max-width: 1120px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: calc(min(88vw, 1120px) / -2);
+  margin-top: -110px;
+}
+
+.posLeftCenter {
+  top: 50%;
+  left: 8%;
+  margin-top: -100px;
+}
+
+.posLeftBottom {
+  left: 8%;
+  bottom: 18%;
+}
+
+.rule,
+.ruleVisible {
+  width: 120px;
+  height: 1px;
+  background: var(--accent-lime);
+  margin-bottom: 16px;
+  transform-origin: left center;
+}
+
+.rule {
+  transform: scaleX(0);
+}
+
+.posCenter .rule,
+.posCenter .ruleVisible {
+  transform-origin: center center;
+}
+
+.kicker,
+.kickerVisible {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--accent-lime);
+  margin-bottom: 14px;
+}
+
+.kicker {
+  opacity: 0;
+}
+
+.headline {
+  color: var(--text-primary);
+  text-shadow: 0 12px 40px rgba(4, 8, 6, 0.72);
+}
+
+.titleHero {
+  font-size: clamp(3rem, 8.33vw, 7.5rem);
+}
+
+.titleStandard {
+  font-size: clamp(2.25rem, 4.44vw, 4rem);
+}
+
+.titleLarge {
+  font-size: clamp(2.5rem, 6.25vw, 5.625rem);
+}
+
+.lineMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.lineInner {
+  display: block;
+  will-change: transform;
+}
+
+.underlineTrack {
+  position: relative;
+  width: min(320px, 60vw);
+  height: 1px;
+  margin-top: 22px;
+  background: rgba(242, 255, 240, 0.14);
+}
+
+.underlineFill {
+  width: 100%;
+  height: 100%;
+  background: var(--accent-lime);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.underlineDot {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-lime);
+  box-shadow: 0 0 12px var(--accent-lime);
+  opacity: 0;
+}
+
+.body,
+.bodyVisible {
+  margin-top: 18px;
+  max-width: 46ch;
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.15vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.body {
+  opacity: 0;
+}
+
+.s2Badge {
+  position: absolute;
+  right: 14%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.s2BadgeRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px dashed rgba(124, 255, 58, 0.55);
+}
+
+.s2BadgeDot {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: var(--accent-lime);
+}
+
+.s2BadgeText {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--text-primary);
+}
+
+.s5Badge {
+  position: absolute;
+  left: 8%;
+  bottom: 92px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid rgba(242, 255, 240, 0.22);
+  border-radius: 999px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--text-muted);
+  background: rgba(4, 8, 6, 0.45);
+}
+
+.s5BadgeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-lime);
+}
+
+/* Reduced motion static layout */
+.reducedScene {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 96px 8%;
+  border-bottom: 1px solid var(--border-faint);
+}
+
+.reducedPoster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.reducedText {
+  position: relative;
+  top: auto;
+  left: auto;
+  bottom: auto;
+  margin: 0;
+  z-index: 4;
+  text-align: left;
+  align-items: flex-start;
+}
+
+@media (max-width: 767px) {
+  .posCenter {
+    width: 88vw;
+    margin-left: -44vw;
+    margin-top: -80px;
+  }
+
+  .posLeftCenter,
+  .posLeftBottom {
+    left: 20px;
+    right: 20px;
+    max-width: none;
+    padding-right: 52px;
+  }
+
+  .s2Badge {
+    display: none;
+  }
+
+  .s5Badge {
+    left: 20px;
+    bottom: 72px;
+  }
+}
